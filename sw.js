@@ -11,7 +11,7 @@
  *
  * Bump CACHE_VERSION when you want to force-drop every cached asset.
  */
-const CACHE_VERSION = 'portfolioX-v62';
+const CACHE_VERSION = 'portfolioX-v63';
 
 const PRECACHE = [
   './',
@@ -28,6 +28,7 @@ const PRECACHE = [
   'assets/js/translations.js',
   'assets/js/voice.js',
   'assets/js/skills-sphere.js',
+  'assets/js/avatar.js',
   'assets/js/voice-capture.worklet.js',
   'assets/vendor/bootstrap/css/bootstrap.subset.min.css',
   'assets/vendor/glightbox/css/glightbox.min.css',

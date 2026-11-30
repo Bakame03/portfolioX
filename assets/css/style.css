@@ -1609,6 +1609,57 @@ section .container {
   }
 }
 
+/* Waving avatar (assets/js/avatar.js): replaces the microphone icon once
+   its sprite sheet (30 frames side by side) has loaded. It stands on the
+   card's bottom edge and its head pops out above the card. */
+.voice-callout.has-avatar {
+  margin-top: 64px;
+}
+
+.has-avatar .voice-callout__icon {
+  display: none;
+}
+
+.voice-avatar {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: 116px;
+  height: 131px;
+  /* bottom: down to the card's edge (its padding); top: free to overflow */
+  margin: -60px -4px -14px -8px;
+  background-repeat: no-repeat;
+  background-size: 3000% 100%;
+  background-position: 0% 0;
+  pointer-events: none;
+}
+
+.voice-avatar.is-waving {
+  animation: avatar-wave 3s steps(30, jump-none) 1;
+}
+
+@keyframes avatar-wave {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+/* Phones: the card wraps, so the avatar stands on its top edge instead,
+   on the right. */
+@media (max-width: 575px) {
+  .voice-callout.has-avatar {
+    position: relative;
+    margin-top: 104px;
+  }
+
+  .voice-avatar {
+    position: absolute;
+    right: 14px;
+    bottom: 100%;
+    width: 87px;
+    height: 98px;
+    margin: 0;
+  }
+}
+
 .about .content ul {
   list-style: none;
   padding: 0;
@@ -2916,6 +2967,7 @@ section .container {
   .lang-toggle,
   .robot-toggle,
   .robot-layer,
+  .voice-avatar,
   .hero-gem,
   .skills-sphere,
   .mobile-nav-toggle,
