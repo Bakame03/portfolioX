@@ -79,13 +79,11 @@ function saveChoice(on) {
   try { localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off'); } catch (e) {}
 }
 
+// Cheap check only: creating a test WebGL context costs hundreds of ms on
+// slow phones, right during page load. If WebGL turns out not to work, the
+// renderer throws in start(), which removes the robot and its button.
 function webglAvailable() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch (e) {
-    return false;
-  }
+  return 'WebGLRenderingContext' in window;
 }
 
 // ---- Layer --------------------------------------------------------------

@@ -29,13 +29,10 @@ let tiltY = 0;
 let spin = 0;                           // slow turn on its own
 let clock = 0;
 
+// Cheap check only (a test context is slow to create during page load); if
+// WebGL doesn't work, the renderer throws in start() and the shape is removed.
 function webglAvailable() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch (e) {
-    return false;
-  }
+  return 'WebGLRenderingContext' in window;
 }
 
 // Accent colour of the current theme (style.css --accent).

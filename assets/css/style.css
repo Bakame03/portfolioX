@@ -1106,6 +1106,15 @@ body.mobile-nav-active::after {
   color: var(--accent-strong);
 }
 
+/* Very narrow phones: the longest typed role ("développeur back-end et
+   agents IA") wraps, so keep room for two lines and the hero never jumps
+   while it types. */
+@media (max-width: 359px) {
+  #hero .hero-role {
+    min-height: 2.75em;
+  }
+}
+
 /* Availability pill above the name. Scoped with #hero so it out-specifies the
    generic `#hero p` rule above - id + element would otherwise beat a bare
    class and impose the hero lede's size, margin and containment on it. */

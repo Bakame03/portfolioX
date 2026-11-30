@@ -13,12 +13,12 @@ window.translations = {
     hero_status: "Available for a 13-week internship from 29 March 2027",
     hero_cta_projects: "View my projects",
     hero_cta_contact: "Get in touch",
-    hero_roles: "a back-end developer,a NestJS and Python developer,a computer science student",
+    hero_roles: "a back-end and AI agents developer,a NestJS and Python developer,a computer science student",
 
     // About
     about_title: "About",
-    about_subtitle: "Back-end developer: I build APIs and server-side services. I'm also learning generative AI.",
-    about_bio_role: "Back-end developer | NestJS & Python | Learning generative AI",
+    about_subtitle: "Back-end and AI agents developer: I build APIs and server-side services. I'm also learning generative AI.",
+    about_bio_role: "Back-end and AI agents developer | NestJS & Python | Learning generative AI",
     about_bio_p1: "Computer science student (BUT Informatique) at <span class='text-accent'>IUT d'Arles, Aix-Marseille Université</span>, with a software engineering degree from Université du Lac Tanganyika. At <strong><a href='https://asyst.io' target='_blank' rel='noopener' class='link-accent'>Asyst Resources</a></strong>, I built REST APIs with NestJS and TypeScript in a microservices architecture. I'm currently learning <span class='text-accent'>generative AI</span>: LLMs, prompt engineering, RAG and agents.",
     about_website: "Website:",
     about_my_website: "My Website",
@@ -78,7 +78,7 @@ window.translations = {
     resume_cv_title: "Curriculum Vitae - Aldo Alex NGANJI",
     resume_download: "Download",
     resume_sec_summary: "Summary",
-    resume_summary_bio: "<strong>Back-end developer</strong> (NestJS, TypeScript, Python), currently in the second year of a BUT Informatique at IUT d'Arles. Software engineering degree from Université du Lac Tanganyika. Previously a back-end developer at Asyst Resources.",
+    resume_summary_bio: "<strong>Back-end and AI agents developer</strong> (NestJS, TypeScript, Python), currently in the second year of a BUT Informatique at IUT d'Arles. Software engineering degree from Université du Lac Tanganyika. Previously a back-end developer at Asyst Resources.",
     resume_sec_education: "Education",
     resume_sec_prizes: "Prizes & Achievements",
     resume_sec_exp: "Professional Experience",
@@ -266,7 +266,7 @@ window.translations = {
     contact_status_error: "Oops! There was a problem sending your message. Please try again.",
 
     // Footer
-    footer_tagline: "Back-end developer (NestJS, Python) · Arles,&nbsp;France",
+    footer_tagline: "Back-end and AI agents developer (NestJS, Python) · Arles,&nbsp;France",
     footer_credits: "Designed by Aldo Alex NGANJI - AKA Bakame03",
     footer_robot_credit: "3D robot: RobotExpressive by Tomás Laulhé (Quaternius), CC0",
 
@@ -303,12 +303,12 @@ window.translations = {
     hero_status: "Disponible pour un stage de 13 semaines dès le 29 mars 2027",
     hero_cta_projects: "Voir mes projets",
     hero_cta_contact: "Me contacter",
-    hero_roles: "développeur back-end,développeur NestJS et Python,étudiant en BUT Informatique",
+    hero_roles: "développeur back-end et agents IA,développeur NestJS et Python,étudiant en BUT Informatique",
 
     // About
     about_title: "À propos",
-    about_subtitle: "Développeur back-end, je conçois des API et des services côté serveur. Je me forme aussi à l'IA générative.",
-    about_bio_role: "Développeur back-end | NestJS & Python | En formation IA générative",
+    about_subtitle: "Développeur back-end et agents IA, je conçois des API et des services côté serveur. Je me forme aussi à l'IA générative.",
+    about_bio_role: "Développeur back-end et agents IA | NestJS & Python | En formation IA générative",
     about_bio_p1: "Étudiant en BUT Informatique à l'<span class='text-accent'>IUT d'Arles (Aix-Marseille Université)</span> et diplômé en génie logiciel de l'Université du Lac Tanganyika. Chez <strong><a href='https://asyst.io' target='_blank' rel='noopener' class='link-accent'>Asyst Resources</a></strong>, j'ai développé des API REST en NestJS et TypeScript dans une architecture microservices. Je me forme en ce moment à l'<span class='text-accent'>IA générative</span> : LLM, prompt engineering, RAG et agents.",
     about_website: "Site web :",
     about_my_website: "Mon site",
@@ -368,7 +368,7 @@ window.translations = {
     resume_cv_title: "Curriculum Vitae - Aldo Alex NGANJI",
     resume_download: "Télécharger",
     resume_sec_summary: "Résumé",
-    resume_summary_bio: "<strong>Développeur back-end</strong> (NestJS, TypeScript, Python), en deuxième année de BUT Informatique à l'IUT d'Arles. Diplômé en génie logiciel de l'Université du Lac Tanganyika. Ancien développeur back-end chez Asyst Resources.",
+    resume_summary_bio: "<strong>Développeur back-end et agents IA</strong> (NestJS, TypeScript, Python), en deuxième année de BUT Informatique à l'IUT d'Arles. Diplômé en génie logiciel de l'Université du Lac Tanganyika. Ancien développeur back-end chez Asyst Resources.",
     resume_sec_education: "Formation",
     resume_sec_prizes: "Prix",
     resume_sec_exp: "Expérience professionnelle",
@@ -556,7 +556,7 @@ window.translations = {
     contact_status_error: "Un problème est survenu pendant l'envoi. Veuillez réessayer.",
 
     // Footer
-    footer_tagline: "Développeur back-end (NestJS, Python) · Arles,&nbsp;France",
+    footer_tagline: "Développeur back-end et agents IA (NestJS, Python) · Arles,&nbsp;France",
     footer_credits: "Conçu par Aldo Alex NGANJI - alias Bakame03",
     footer_robot_credit: "Robot 3D : RobotExpressive par Tomás Laulhé (Quaternius), CC0",
 

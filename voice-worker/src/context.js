@@ -7,7 +7,7 @@
 const PORTFOLIO = `
 # Aldo Alex NGANJI (GitHub: Bakame03)
 
-Back-end developer (NestJS, TypeScript, Python), currently a second-year
+Back-end and AI agents developer (NestJS, TypeScript, Python), currently a second-year
 computer science student (BUT Informatique) at IUT d'Arles, Aix-Marseille
 Université. Learning generative AI. Based in Arles, France (no street address
 is shared publicly). Speaks French and English.
