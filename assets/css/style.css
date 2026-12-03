@@ -2050,6 +2050,158 @@ section .container {
   font-style: normal;
 }
 
+.services-link__arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.services-link a:hover .services-link__arrow,
+.services-link a:focus-visible .services-link__arrow {
+  transform: translateX(4px);
+}
+
+/* "Need a hand?" card (Contact intro): link to services.html. Kept below the
+   internship text and smaller than it. Icons wiggle in turn, a light sweeps
+   across every few seconds, the arrow nudges. Reduced motion: still. */
+.help-card-wrap {
+  margin-top: 22px;
+}
+
+.help-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 560px;
+  padding: 14px 20px 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text-color);
+  text-align: left;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.help-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: help-shine 6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+.help-card:hover,
+.help-card:focus-visible {
+  color: var(--text-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.help-card__icons {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.help-card__icons i {
+  display: inline-block;
+  animation: help-wiggle 4s ease-in-out infinite;
+}
+
+.help-card__icons i + i {
+  animation-delay: 2s;
+}
+
+.help-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.help-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.help-card__sub {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.help-card__arrow {
+  flex: 0 0 auto;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  animation: help-nudge 2s ease-in-out infinite;
+}
+
+.help-card:hover .help-card__arrow,
+.help-card:focus-visible .help-card__arrow {
+  animation: none;
+  transform: translateX(6px);
+}
+
+@keyframes help-wiggle {
+  0%, 70%, 100% { transform: rotate(0) translateY(0); }
+  76% { transform: rotate(-14deg) translateY(-3px); }
+  82% { transform: rotate(12deg) translateY(-3px); }
+  88% { transform: rotate(-6deg) translateY(0); }
+}
+
+@keyframes help-shine {
+  0%, 75% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes help-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  30% { transform: translateX(5px); }
+}
+
+[data-theme="dark"] .help-card::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
+}
+
+@media (max-width: 575px) {
+  .help-card {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .help-card__icons {
+    font-size: 22px;
+  }
+
+  .help-card__title {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-card,
+  .help-card__arrow,
+  .services-link__arrow {
+    transition: none;
+  }
+
+  .help-card::after,
+  .help-card__icons i,
+  .help-card__arrow {
+    animation: none;
+  }
+}
+
 /* Click-to-copy email (main.js): looks like the text it replaces, with a
    small copy icon; a "Copied" bubble rises above it after a click. */
 .copy-email {
