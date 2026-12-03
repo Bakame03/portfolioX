@@ -2060,20 +2060,32 @@ section .container {
   transform: translateX(4px);
 }
 
-/* "Need a hand?" card (Contact intro): link to services.html. Kept below the
-   internship text and smaller than it. Icons wiggle in turn, a light sweeps
-   across every few seconds, the arrow nudges. Reduced motion: still. */
+/* "Need a hand?" card (Contact intro): link to services.html, below the
+   internship text. A button inside, with a pulsing ring; the icons wiggle in
+   turn and a light sweeps across. avatar.js adds the waving avatar next to
+   it (left on wide screens, standing on the card on phones).
+   Reduced motion: all still. */
 .help-card-wrap {
   margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.help-card-box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
 }
 
 .help-card {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  max-width: 560px;
-  padding: 14px 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  max-width: 520px;
+  padding: 16px 18px;
   border: 1px solid var(--accent);
   border-radius: 14px;
   background: var(--accent-soft);
@@ -2101,6 +2113,12 @@ section .container {
   color: var(--text-color);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+
+.help-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .help-card__icons {
@@ -2138,18 +2156,61 @@ section .container {
   line-height: 1.45;
 }
 
-.help-card__arrow {
-  flex: 0 0 auto;
-  font-size: 22px;
+.help-card__btn {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--accent);
+  animation: help-pulse 2.4s ease-out infinite;
+  transition: background-color 0.2s ease;
+}
+
+.help-card:hover .help-card__btn,
+.help-card:focus-visible .help-card__btn {
+  background: var(--accent-strong);
+}
+
+.help-card__arrow {
+  display: inline-block;
   animation: help-nudge 2s ease-in-out infinite;
 }
 
 .help-card:hover .help-card__arrow,
 .help-card:focus-visible .help-card__arrow {
   animation: none;
-  transform: translateX(6px);
+  transform: translateX(5px);
+}
+
+/* Waving avatar (avatar.js), same sprite sheet as the About callout. */
+.help-avatar {
+  flex: 0 0 auto;
+  width: 116px;
+  height: 131px;
+  background-repeat: no-repeat;
+  background-size: 3000% 100%;
+  background-position: 0% 0;
+  pointer-events: none;
+  animation: help-bob 3s ease-in-out infinite;
+}
+
+.help-avatar.is-waving {
+  animation: avatar-wave 3s steps(30, jump-none) 1, help-bob 3s ease-in-out infinite;
+}
+
+@keyframes help-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes help-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 12px transparent; }
 }
 
 @keyframes help-wiggle {
@@ -2173,10 +2234,22 @@ section .container {
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.12) 50%, transparent 65%);
 }
 
+/* Phones: the avatar stands on the card's top edge, on the right. */
 @media (max-width: 575px) {
+  .help-card-box.has-avatar {
+    margin-top: 92px;
+  }
+
+  .help-card-box .help-avatar {
+    position: absolute;
+    right: 14px;
+    bottom: 100%;
+    width: 80px;
+    height: 90px;
+  }
+
   .help-card {
-    gap: 12px;
-    padding: 12px 14px;
+    padding: 14px;
   }
 
   .help-card__icons {
@@ -2190,6 +2263,7 @@ section .container {
 
 @media (prefers-reduced-motion: reduce) {
   .help-card,
+  .help-card__btn,
   .help-card__arrow,
   .services-link__arrow {
     transition: none;
@@ -2197,7 +2271,10 @@ section .container {
 
   .help-card::after,
   .help-card__icons i,
-  .help-card__arrow {
+  .help-card__btn,
+  .help-card__arrow,
+  .help-avatar,
+  .help-avatar.is-waving {
     animation: none;
   }
 }
@@ -3120,6 +3197,7 @@ section .container {
   .robot-toggle,
   .robot-layer,
   .voice-avatar,
+  .help-avatar,
   .hero-gem,
   .skills-sphere,
   .mobile-nav-toggle,

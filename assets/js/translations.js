@@ -247,6 +247,7 @@ window.translations = {
     svc_link: "I also help with AI and software problems",
     svc_card_title: "Need a hand?",
     svc_card_sub: "I also help friends and family use AI and fix their software problems.",
+    svc_card_btn: "Click here to learn more",
     svc_coffee_text: "Did one of my tips help you?",
     svc_coffee_link: "Buy me a coffee",
 
@@ -539,6 +540,7 @@ window.translations = {
     svc_link: "Je donne aussi des coups de main en IA et en dépannage logiciel",
     svc_card_title: "Besoin d'un coup de main ?",
     svc_card_sub: "J'aide aussi mes proches à utiliser l'IA et à régler leurs problèmes de logiciel.",
+    svc_card_btn: "Cliquez ici pour en savoir plus",
     svc_coffee_text: "Un de mes conseils vous a aidé ?",
     svc_coffee_link: "Offrez-moi un café",
 
