@@ -376,48 +376,56 @@
   transition-delay: 0.12s;
 }
 
-/* Optional "buy me a coffee" thank-you in the footer: a calm pill with a
-   drawn cup; on hover/focus it fills and three wisps of steam rise. */
+/* Optional "buy me a coffee" thank-you in the footer: a filled pill with a
+   drawn cup whose steam keeps rising and a soft pulsing ring; avatar.js adds
+   the waving avatar on its left. Reduced motion: all still, steam shown. */
 #footer .svc-coffee {
   margin: -16px 0 32px;
 }
 
 #footer .svc-coffee p {
   margin: 0 0 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-style: normal;
+}
+
+.coffee-box {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
 }
 
 .coffee-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px 8px 14px;
+  gap: 10px;
+  padding: 11px 24px 11px 18px;
   border: 1px solid var(--accent);
   border-radius: 50px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-size: 14px;
-  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
   text-decoration: none;
   transition: background 0.25s ease, color 0.25s ease, transform 0.3s var(--ease-spring);
 }
 
 .coffee-btn:hover,
 .coffee-btn:focus-visible {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   transform: translateY(-2px);
 }
 
+[data-theme="dark"] .coffee-btn,
 [data-theme="dark"] .coffee-btn:hover,
 [data-theme="dark"] .coffee-btn:focus-visible {
   color: #1d1c1a;
 }
 
 .coffee-btn__icon {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   overflow: visible;
   fill: none;
   stroke: currentColor;
@@ -430,20 +438,49 @@
   opacity: 0;
 }
 
+.coffee-avatar {
+  flex: 0 0 auto;
+  width: 87px;
+  height: 98px;
+  background-repeat: no-repeat;
+  background-size: 3000% 100%;
+  background-position: 0% 0;
+  pointer-events: none;
+}
+
+.coffee-avatar.is-waving {
+  animation: avatar-wave 3s steps(30, jump-none) 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .coffee-btn:hover .coffee-btn__steam,
-  .coffee-btn:focus-visible .coffee-btn__steam {
-    animation: coffee-steam 1.4s ease-out infinite;
+  .coffee-btn {
+    animation: coffee-pulse 2.4s ease-out infinite;
   }
 
-  .coffee-btn__steam:nth-child(2) { animation-delay: 0.25s !important; }
-  .coffee-btn__steam:nth-child(3) { animation-delay: 0.5s !important; }
+  .coffee-btn__steam {
+    animation: coffee-steam 1.8s ease-out infinite;
+  }
+
+  .coffee-btn__steam:nth-child(2) { animation-delay: 0.3s; }
+  .coffee-btn__steam:nth-child(3) { animation-delay: 0.6s; }
+
+  .coffee-btn:hover .coffee-btn__steam,
+  .coffee-btn:focus-visible .coffee-btn__steam {
+    animation-duration: 1.1s;
+  }
+
+  .coffee-avatar {
+    animation: coffee-bob 3s ease-in-out infinite;
+  }
+
+  .coffee-avatar.is-waving {
+    animation: avatar-wave 3s steps(30, jump-none) 1, coffee-bob 3s ease-in-out infinite;
+  }
 }
 
 /* Reduced motion: the steam simply shows, without rising. */
 @media (prefers-reduced-motion: reduce) {
-  .coffee-btn:hover .coffee-btn__steam,
-  .coffee-btn:focus-visible .coffee-btn__steam {
+  .coffee-btn__steam {
     opacity: 0.8;
   }
 }
@@ -452,6 +489,22 @@
   0%   { opacity: 0; transform: translateY(3px); }
   40%  { opacity: 0.9; }
   100% { opacity: 0; transform: translateY(-5px); }
+}
+
+@keyframes coffee-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+@keyframes coffee-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media print {
+  .coffee-avatar {
+    display: none;
+  }
 }
 
 /* The footer's extra bottom padding clears the voice button on index.html;

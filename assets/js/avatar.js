@@ -3,16 +3,17 @@
  * - the "Ask my AI assistant" callout (About section), where it replaces the
  *   microphone icon;
  * - the "Need a hand?" card (Contact section), where it stands next to the
- *   link to services.html to draw the eye to it.
+ *   link to services.html to draw the eye to it;
+ * - the "buy me a coffee" button in the services.html footer.
  *
  * The 30 frames (3 s) are one horizontal sprite sheet, assets/img/avatar-wave.webp
  * (transparent background), stepped through by a CSS animation (style.css,
- * .voice-avatar / .help-avatar). The sheet is downloaded once, only when one
- * of the two spots comes near the screen.
+ * .voice-avatar / .help-avatar / .coffee-avatar). The sheet is downloaded once,
+ * only when one of the spots comes near the screen.
  *
  * Waves: once when the spot comes into view, when the mouse enters it (not
  * more than every few seconds), when a voice conversation starts (About
- * callout), and every REPEAT_MS while the card stays on screen (Contact card).
+ * callout), and every repeatMs while the card or button stays on screen.
  * Reduced motion: shown still, no waves.
  * Decorative (aria-hidden): the portrait above is the described image.
  */
@@ -122,6 +123,16 @@
     var waveCallout = setup(callout, { className: 'voice-avatar' });
     document.addEventListener('voice:state', function (e) {
       if (e.detail && e.detail.state === 'connecting') waveCallout(true);   // always greet a new conversation
+    });
+  }
+
+  // Footer of services.html: next to the "buy me a coffee" button.
+  var coffeeBox = document.querySelector('.coffee-box');
+  if (coffeeBox) {
+    setup(coffeeBox, {
+      className: 'coffee-avatar',
+      hover: coffeeBox.querySelector('.coffee-btn'),
+      repeatMs: 7000
     });
   }
 

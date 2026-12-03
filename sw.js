@@ -11,7 +11,7 @@
  *
  * Bump CACHE_VERSION when you want to force-drop every cached asset.
  */
-const CACHE_VERSION = 'portfolioX-v65';
+const CACHE_VERSION = 'portfolioX-v66';
 
 const PRECACHE = [
   './',
