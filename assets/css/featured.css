@@ -243,13 +243,10 @@
   margin: 0;
 }
 
-/* Clamp long descriptions so all cards stay the same height */
-.portfolio-item .project-card__desc {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* Descriptions show in full. Cards of a row share the tallest one's height:
+   tags and buttons sit at the bottom so they line up. */
+.portfolio-item .project-card__tags {
+  margin-top: auto;
 }
 
 /* ===== Tech Chips ===== */
